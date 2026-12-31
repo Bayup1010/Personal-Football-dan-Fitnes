@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="Football Performance Tracker - program VO2max dan stamina sepak bola 8 minggu.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Football Performance Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#1b2932;--panel2:#22343d;--muted:#9eb1bd;--text:#f4f7fa;--green:#76d6b0;--green2:#315b50;--gold:#f2c46d;--line:#344650;--red:#f28b82}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101820,#14232b 60%,#101820);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:960px;margin:auto;padding:18px 16px 96px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:900;letter-spacing:.04em;font-size:clamp(17px,3vw,23px)}.sub{color:var(--green);font-size:11px;font-weight:800;letter-spacing:.16em}.mark{background:#203a36;color:var(--green);border-radius:14px;padding:12px;font-size:24px}
+.hero{background:linear-gradient(135deg,#1d3935,#1b2932 70%);border:1px solid #34554d;border-radius:22px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff12;border-radius:50%;right:-55px;top:-80px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05}.eyebrow{font-size:11px;letter-spacing:.15em;color:#b5d8ca;font-weight:800}.hero h1{font-size:clamp(25px,5vw,36px);margin:7px 0}.hero p{color:#c1d3cc;margin:0;max-width:620px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#10251f88;border:1px solid #ffffff14;border-radius:14px;padding:12px}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:#b5c8c0}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.nav button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:12px 5px;border-radius:13px;font-size:12px;font-weight:750}.nav button.active{background:var(--green2);border-color:#4b8874;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}.card h2,.card h3{margin:0 0 10px}.card h2{font-size:19px}.card h3{font-size:15px}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:28px;font-weight:850}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{display:inline-block;border-radius:99px;padding:5px 9px;background:#263e3a;color:var(--green);font-size:11px;font-weight:800}.progress{height:9px;background:#34444d;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{height:100%;display:block;background:var(--green);border-radius:99px}.btn{border:0;border-radius:12px;background:var(--green);color:#10251f;padding:11px 15px;font-weight:850}.btn.secondary{background:#30434d;color:#edf4f7}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--text)}.btn:disabled{opacity:.45;cursor:not-allowed}.full{width:100%}.weekgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.weekbtn{background:#22343d;color:var(--muted);border:1px solid var(--line);border-radius:11px;padding:12px}.weekbtn.active{background:var(--green2);color:white;border-color:#4b8874}.day{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0}.daytag{width:42px;height:42px;border-radius:12px;background:#263a43;display:grid;place-items:center;color:var(--green);font-size:12px;font-weight:850;flex-shrink:0}.dayinfo{flex:1}.dayinfo strong{display:block}.tag{font-size:10px;color:var(--muted)}.checkrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #ffffff0d}.checkrow input{accent-color:var(--green);width:18px;height:18px;margin-top:2px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:#c0cdd3;font-weight:750}.field input,.field select,.field textarea{width:100%;background:#12212a;border:1px solid var(--line);border-radius:11px;color:white;padding:12px}.field textarea{min-height:85px;resize:vertical}.timer{font-size:clamp(42px,10vw,64px);font-weight:900;letter-spacing:.04em;text-align:center;font-variant-numeric:tabular-nums;padding:14px}.timerstatus{text-align:center;color:var(--green);font-size:11px;font-weight:850;letter-spacing:.14em}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.notice{background:#26382f;border:1px solid #42624e;color:#d5e7dc;padding:13px;border-radius:13px;font-size:12px;line-height:1.5}.warning{background:#3a3020;border:1px solid #725b31;color:#f4dfb8;padding:13px;border-radius:13px;font-size:12px;line-height:1.5}.hidden{display:none!important}.logitem{border-bottom:1px solid var(--line);padding:10px 0}.logitem:last-child{border:0}.footer{text-align:center;color:#718690;font-size:10px;letter-spacing:.1em;margin-top:22px}
+@media(max-width:600px){.app{padding:14px 12px 90px}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:18px}.grid{grid-template-columns:1fr}.nav button{font-size:11px;padding:11px 2px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">FOOTBALL PERFORMANCE</div><div class="sub">TRACKER · BAYU EDITION</div></div><div class="mark">⚽</div></header>
+<section class="hero">
+ <div class="eyebrow">PERSONAL FOOTBALL CONDITIONING</div><h1>Train smart. Play strong.</h1>
+ <p>Program 8 minggu untuk membangun VO₂max, stamina pertandingan, dan kemampuan pulih setelah sprint.</p>
+ <div class="stats"><div class="stat"><strong>8</strong><span>Minggu program</span></div><div class="stat"><strong>67 → 60</strong><span>Target berat (kg)</span></div><div class="stat"><strong>MF</strong><span>Posisi gelandang</span></div></div>
+</section>
+<nav class="nav" aria-label="Navigasi">
+ <button class="active" data-tab="home">⌂<br>Home</button><button data-tab="program">▦<br>Program</button><button data-tab="timer">◷<br>Timer</button><button data-tab="progress">↗<br>Progres</button>
+</nav>
+<main>
+<section id="home" class="panel">
+ <div class="card"><div class="row"><h2>Dashboard latihan</h2><span class="pill" id="todayLabel">PROGRAM 8 MINGGU</span></div><div class="row"><div><div class="big" id="homeWeek">Minggu 1</div><div class="muted small" id="weekFocus">Adaptasi awal</div></div><div style="text-align:right"><div class="big" id="homeDone">0/7</div><div class="muted small">sesi selesai</div></div></div><div class="progress"><span id="homeBar" style="width:0%"></span></div><button class="btn full" onclick="showTab('program')">Buka program minggu ini</button></div>
+ <div class="grid"><div class="card"><div class="muted small">FOKUS UTAMA</div><h3>❤️ VO₂max</h3><div class="muted small">Kapasitas aerobik dan daya tahan intensitas tinggi.</div></div><div class="card"><div class="muted small">KEMAMPUAN</div><h3>⚡ Sprint recovery</h3><div class="muted small">Mampu mengulang sprint dengan jeda pemulihan.</div></div></div>
+ <div class="card"><h2>Jadwal mingguan</h2><div id="schedule"></div></div>
+ <div class="notice">🛡️ <b>Perhatian ankle:</b> bila pergelangan kaki terasa nyeri saat berlari, melompat, atau sprint, hentikan gerakan pemicu nyeri. Gunakan sepeda statis untuk conditioning dan periksakan bila nyeri berulang.</div>
+</section>
+<section id="program" class="panel hidden">
+ <div class="card"><h2>Program 8 minggu</h2><p class="muted small">Pilih minggu untuk melihat target conditioning dan checklist.</p><div class="weekgrid" id="weekButtons"></div></div>
+ <div class="card"><span class="pill" id="focusPill">ADAPTASI</span><h2 id="programTitle">Minggu 1</h2><div class="row"><span class="muted">VO₂max interval</span><b id="intervalValue">3 × 3 menit</b></div><div class="row" style="margin-top:12px"><span class="muted">Aerobic endurance</span><b id="aerobicValue">20 menit</b></div><p class="muted small">Recovery antarinterval 3 menit ringan. Interval kerja RPE sekitar 8/10, bukan sprint maksimal.</p></div>
+ <div class="card"><div class="row"><h2>Checklist minggu ini</h2><span class="pill" id="weekCount">0/7</span></div><div id="checks"></div></div>
+ <div class="warning">Jangan menambahkan sesi sprint terpisah bila latihan sepak bola Kamis sudah berat. Program perlu disesuaikan dengan intensitas sesi dan pemulihanmu.</div>
+</section>
+<section id="timer" class="panel hidden">
+ <div class="card"><h2>Interval training timer</h2><p class="muted small">Timer menghitung waktu sesi. Gunakan urutan kerja dan recovery di bawah.</p><div class="timer" id="timerDisplay">00:00</div><div class="timerstatus" id="timerStatus">SIAP LATIHAN</div><div class="actions" style="margin-top:18px"><button class="btn" id="startTimer">Mulai</button><button class="btn secondary" id="pauseTimer" disabled>Jeda</button><button class="btn outline" id="resetTimer">Reset</button></div></div>
+ <div class="card"><h3>Panduan VO₂max interval</h3><div class="row"><span>Kerja intensitas tinggi</span><b>3–4 menit</b></div><div class="row" style="margin-top:9px"><span>Recovery ringan</span><b>3 menit</b></div><div class="row" style="margin-top:9px"><span>Intensitas</span><b>RPE 8/10</b></div><p class="muted small">Mulai dengan pemanasan 8 menit dan akhiri pendinginan 4–5 menit. Sepeda statis menjadi pilihan awal yang lebih ramah ankle.</p></div>
+ <div class="notice">Timer tidak otomatis mengganti fase interval. Atur pergantian kerja dan recovery berdasarkan panduan program.</div>
+</section>
+<section id="progress" class="panel hidden">
+ <div class="card"><h2>Catatan perkembangan</h2><p class="muted small">Simpan data latihan mingguan di perangkat ini.</p>
+ <div class="field"><label for="logDate">Tanggal</label><input id="logDate" type="date"></div>
+ <div class="field"><label for="logWeight">Berat badan (kg)</label><input id="logWeight" type="number" min="30" max="200" step=".1" placeholder="67"></div>
+ <div class="field"><label for="logAnkle">Kondisi pergelangan kaki</label><select id="logAnkle"><option>Tidak sakit</option><option>Kadang sakit</option><option>Sakit</option></select></div>
+ <div class="field"><label for="logFatigue">Kelelahan setelah latihan</label><select id="logFatigue"><option>Ringan</option><option selected>Sedang</option><option>Berat</option></select></div>
+ <div class="field"><label for="logNote">Catatan performa</label><textarea id="logNote" placeholder="Contoh: masih cepat lelah setelah sprint, pemulihan mulai membaik..."></textarea></div>
+ <button class="btn full" id="saveLog">Simpan catatan</button></div>
+ <div class="card"><div class="row"><h2>Riwayat</h2><button class="btn outline" id="exportData">Ekspor CSV</button></div><div id="history"><p class="muted small">Belum ada catatan.</p></div></div>
+ <div class="card"><h3>Backup data</h3><p class="muted small">Data tersimpan di browser perangkat ini. Ekspor CSV secara berkala agar punya salinan.</p><button class="btn secondary full" id="backupJson">Unduh backup JSON</button></div>
+</section>
+</main>
+<div class="footer">FOOTBALL PERFORMANCE TRACKER · BUILT FOR CONSISTENCY</div>
+</div>
+<script>
+const plans=[
+ {day:"Senin",name:"VO₂max Interval",time:"30–37 menit",type:"CARDIO",detail:"Pemanasan 8 menit, interval sesuai minggu, recovery 3 menit, pendinginan 4–5 menit."},
+ {day:"Selasa",name:"Gym Strength",time:"35 menit",type:"STRENGTH",detail:"Goblet squat 3×8, Romanian deadlift 3×10, dumbbell bench press 3×10, pull-up 3×6–8, plank 2×40 detik."},
+ {day:"Rabu",name:"Aerobic Endurance",time:"20–35 menit",type:"CARDIO",detail:"Sepeda statis RPE 3–4, ritme stabil dan nyaman."},
+ {day:"Kamis",name:"Football Training",time:"Sesuai sesi",type:"FOOTBALL",detail:"Passing, pergerakan, pressing, positioning. Sprint hanya bila ankle bebas nyeri dan sesi tidak sudah berat."},
+ {day:"Jumat",name:"Recovery & Mobility",time:"15–20 menit",type:"RECOVERY",detail:"Jalan santai, ankle mobility tanpa nyeri, hip mobility, glute bridge, dead bug dan peregangan ringan."},
+ {day:"Sabtu",name:"Match Day",time:"Sesuai pertandingan",type:"MATCH",detail:"Pertandingan atau latihan utama. Catat stamina dan kemampuan recovery setelah sprint."},
+ {day:"Minggu",name:"Rest & Evaluation",time:"15–20 menit",type:"RECOVERY",detail:"Istirahat aktif, evaluasi kelelahan dan kondisi ankle."}
+];
+const weeks=[
+ ["3 × 3 menit","20 menit","Adaptasi awal"],["3 × 4 menit","25 menit","Membangun aerobic base"],["4 × 4 menit","25 menit","Peningkatan VO₂max"],["3 × 4 menit","25 menit","Recovery dan adaptasi"],["4 × 4 menit","30 menit","Penguatan kapasitas aerobik"],["4 × 4 menit","30–35 menit","VO₂max dan stamina"],["4 × 4 menit","25 menit","Football conditioning"],["Evaluasi","20 menit ringan","Tes dan evaluasi hasil"]
+];
+const tasks=["VO₂max interval","Gym strength","Aerobic endurance","Football training","Recovery sebelum pertandingan","Pertandingan / latihan utama","Monitoring ankle dan kelelahan"];
+let currentWeek=1, timerSeconds=0, timerStart=null, timerHandle=null;
+const state=JSON.parse(localStorage.getItem("fpt_state")||'{"checks":{},"logs":[]}');
+function persist(){localStorage.setItem("fpt_state",JSON.stringify(state));}
+function showTab(id){document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("hidden",x.id!==id));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="program")renderProgram();if(id==="home")renderHome();if(id==="progress")renderHistory();}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function renderSchedule(){document.getElementById("schedule").innerHTML=plans.map(p=>`<div class="day"><div class="daytag">${p.day.slice(0,3)}</div><div class="dayinfo"><strong>${p.name}</strong><span class="tag">${p.time} · ${p.type}</span></div></div>`).join("");}
+function weekDone(n){return tasks.filter((_,i)=>state.checks[n+"-"+i]).length;}
+function renderHome(){let n=weekDone(currentWeek);document.getElementById("homeWeek").textContent="Minggu "+currentWeek;document.getElementById("weekFocus").textContent=weeks[currentWeek-1][2];document.getElementById("homeDone").textContent=n+"/7";document.getElementById("homeBar").style.width=(n/7*100)+"%";}
+function renderProgram(){document.getElementById("weekButtons").innerHTML=weeks.map((w,i)=>`<button class="weekbtn ${currentWeek===i+1?"active":""}" data-week="${i+1}">Minggu ${i+1}</button>`).join("");document.querySelectorAll("[data-week]").forEach(b=>b.onclick=()=>{currentWeek=+b.dataset.week;renderProgram();renderHome()});let w=weeks[currentWeek-1];document.getElementById("programTitle").textContent="Minggu "+currentWeek;document.getElementById("intervalValue").textContent=w[0];document.getElementById("aerobicValue").textContent=w[1];document.getElementById("focusPill").textContent=w[2].toUpperCase();document.getElementById("checks").innerHTML=tasks.map((t,i)=>`<label class="checkrow"><input type="checkbox" data-check="${i}" ${state.checks[currentWeek+"-"+i]?"checked":""}><span>${t}</span></label>`).join("");document.querySelectorAll("[data-check]").forEach(c=>c.onchange=()=>{state.checks[currentWeek+"-"+c.dataset.check]=c.checked;persist();renderProgram();renderHome()});document.getElementById("weekCount").textContent=weekDone(currentWeek)+"/7";}
+function displayTimer(){let m=String(Math.floor(timerSeconds/60)).padStart(2,"0"),s=String(timerSeconds%60).padStart(2,"0");document.getElementById("timerDisplay").textContent=m+":"+s;}
+function stopTimer(){if(timerHandle)clearInterval(timerHandle);timerHandle=null;timerStart=null;document.getElementById("timerStatus").textContent="DIJEDA";document.getElementById("startTimer").disabled=false;document.getElementById("pauseTimer").disabled=true;}
+document.getElementById("startTimer").onclick=()=>{if(timerHandle)return;document.getElementById("timerStatus").textContent="TIMER BERJALAN";document.getElementById("startTimer").disabled=true;document.getElementById("pauseTimer").disabled=false;timerHandle=setInterval(()=>{timerSeconds++;displayTimer()},1000)};
+document.getElementById("pauseTimer").onclick=stopTimer;
+document.getElementById("resetTimer").onclick=()=>{stopTimer();timerSeconds=0;displayTimer();document.getElementById("timerStatus").textContent="SIAP LATIHAN"};
+document.getElementById("logDate").value=new Date().toISOString().slice(0,10);
+document.getElementById("saveLog").onclick=()=>{let w=document.getElementById("logWeight").value;if(!w){alert("Masukkan berat badan terlebih dahulu.");return;}state.logs.unshift({date:document.getElementById("logDate").value,weight:w,ankle:document.getElementById("logAnkle").value,fatigue:document.getElementById("logFatigue").value,note:document.getElementById("logNote").value});persist();renderHistory();document.getElementById("logNote").value="";alert("Catatan tersimpan di perangkat ini.")};
+function renderHistory(){let el=document.getElementById("history");if(!state.logs.length){el.innerHTML='<p class="muted small">Belum ada catatan.</p>';return;}el.innerHTML=state.logs.map(x=>`<div class="logitem"><div class="row"><b>${x.date}</b><span class="pill">${x.weight} kg</span></div><div class="muted small">Ankle: ${x.ankle} · Kelelahan: ${x.fatigue}</div>${x.note?`<p class="small">${escapeHtml(x.note)}</p>`:""}</div>`).join("");}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("exportData").onclick=()=>{let rows=[["Tanggal","Berat kg","Ankle","Kelelahan","Catatan"],...state.logs.map(x=>[x.date,x.weight,x.ankle,x.fatigue,x.note])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");download("football-tracker-riwayat.csv",csv,"text/csv;charset=utf-8")};
+document.getElementById("backupJson").onclick=()=>download("football-tracker-backup.json",JSON.stringify(state,null,2),"application/json");
+function download(name,data,type){let a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+renderSchedule();renderProgram();renderHome();renderHistory();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
+</body></html>
