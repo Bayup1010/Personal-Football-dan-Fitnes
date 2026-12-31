@@ -1,102 +1,1355 @@
-<!doctype html>
-<html lang="id">
+
+<!DOCTYPE html>
+<html lang="id" class="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101820">
-<meta name="description" content="Football Performance Tracker - program VO2max dan stamina sepak bola 8 minggu.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Football Performance Tracker</title>
-<style>
-:root{color-scheme:dark;--bg:#101820;--panel:#1b2932;--panel2:#22343d;--muted:#9eb1bd;--text:#f4f7fa;--green:#76d6b0;--green2:#315b50;--gold:#f2c46d;--line:#344650;--red:#f28b82}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101820,#14232b 60%,#101820);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:960px;margin:auto;padding:18px 16px 96px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:900;letter-spacing:.04em;font-size:clamp(17px,3vw,23px)}.sub{color:var(--green);font-size:11px;font-weight:800;letter-spacing:.16em}.mark{background:#203a36;color:var(--green);border-radius:14px;padding:12px;font-size:24px}
-.hero{background:linear-gradient(135deg,#1d3935,#1b2932 70%);border:1px solid #34554d;border-radius:22px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff12;border-radius:50%;right:-55px;top:-80px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05}.eyebrow{font-size:11px;letter-spacing:.15em;color:#b5d8ca;font-weight:800}.hero h1{font-size:clamp(25px,5vw,36px);margin:7px 0}.hero p{color:#c1d3cc;margin:0;max-width:620px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#10251f88;border:1px solid #ffffff14;border-radius:14px;padding:12px}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:#b5c8c0}
-.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.nav button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:12px 5px;border-radius:13px;font-size:12px;font-weight:750}.nav button.active{background:var(--green2);border-color:#4b8874;color:white}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}.card h2,.card h3{margin:0 0 10px}.card h2{font-size:19px}.card h3{font-size:15px}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:28px;font-weight:850}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{display:inline-block;border-radius:99px;padding:5px 9px;background:#263e3a;color:var(--green);font-size:11px;font-weight:800}.progress{height:9px;background:#34444d;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{height:100%;display:block;background:var(--green);border-radius:99px}.btn{border:0;border-radius:12px;background:var(--green);color:#10251f;padding:11px 15px;font-weight:850}.btn.secondary{background:#30434d;color:#edf4f7}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--text)}.btn:disabled{opacity:.45;cursor:not-allowed}.full{width:100%}.weekgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.weekbtn{background:#22343d;color:var(--muted);border:1px solid var(--line);border-radius:11px;padding:12px}.weekbtn.active{background:var(--green2);color:white;border-color:#4b8874}.day{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0}.daytag{width:42px;height:42px;border-radius:12px;background:#263a43;display:grid;place-items:center;color:var(--green);font-size:12px;font-weight:850;flex-shrink:0}.dayinfo{flex:1}.dayinfo strong{display:block}.tag{font-size:10px;color:var(--muted)}.checkrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #ffffff0d}.checkrow input{accent-color:var(--green);width:18px;height:18px;margin-top:2px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:#c0cdd3;font-weight:750}.field input,.field select,.field textarea{width:100%;background:#12212a;border:1px solid var(--line);border-radius:11px;color:white;padding:12px}.field textarea{min-height:85px;resize:vertical}.timer{font-size:clamp(42px,10vw,64px);font-weight:900;letter-spacing:.04em;text-align:center;font-variant-numeric:tabular-nums;padding:14px}.timerstatus{text-align:center;color:var(--green);font-size:11px;font-weight:850;letter-spacing:.14em}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.notice{background:#26382f;border:1px solid #42624e;color:#d5e7dc;padding:13px;border-radius:13px;font-size:12px;line-height:1.5}.warning{background:#3a3020;border:1px solid #725b31;color:#f4dfb8;padding:13px;border-radius:13px;font-size:12px;line-height:1.5}.hidden{display:none!important}.logitem{border-bottom:1px solid var(--line);padding:10px 0}.logitem:last-child{border:0}.footer{text-align:center;color:#718690;font-size:10px;letter-spacing:.1em;margin-top:22px}
-@media(max-width:600px){.app{padding:14px 12px 90px}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:18px}.grid{grid-template-columns:1fr}.nav button{font-size:11px;padding:11px 2px}.card{padding:14px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090D16" />
+  <meta name="description" content="Aplikasi pribadi peningkatan VO2max, stamina, daya tahan aerobik, dan Repeated Sprint Ability (RSA) untuk gelandang sepak bola." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MIDFIELD PRO — Football VO₂max & Conditioning</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            bg: '#090D16',
+            surface: '#111827',
+            card: '#1A2234',
+            electric: '#00D2FF',
+            cobalt: '#0077FF',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #090D16;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090D16; }
+    ::-webkit-scrollbar-thumb { background: #1A2234; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0077FF; }
+
+    /* Electric glow accents */
+    .glow-blue { box-shadow: 0 0 20px rgba(0, 210, 255, 0.2); }
+    .btn-electric {
+      background: linear-gradient(135deg, #00D2FF 0%, #0077FF 100%);
+      color: #090D16;
+      font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-electric:hover { opacity: 0.95; box-shadow: 0 0 18px rgba(0, 210, 255, 0.35); }
+    .btn-electric:active { transform: scale(0.98); }
+
+    /* Phase flash animation for timer */
+    @keyframes phaseFlash {
+      0% { background-color: rgba(0, 210, 255, 0.25); }
+      100% { background-color: transparent; }
+    }
+    .flash-active { animation: phaseFlash 0.6s ease-out; }
+
+    /* Circular SVG timer ring transition */
+    #timerRing { transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease; }
+
+    /* Safe area bottom padding for mobile nav */
+    .pb-safe { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+    @media (min-width: 1024px) {
+      .pb-safe { padding-bottom: 2.5rem; }
+    }
+    .hidden-view { display: none !important; }
+  </style>
 </head>
-<body>
-<div class="app">
-<header class="top"><div><div class="brand">FOOTBALL PERFORMANCE</div><div class="sub">TRACKER · BAYU EDITION</div></div><div class="mark">⚽</div></header>
-<section class="hero">
- <div class="eyebrow">PERSONAL FOOTBALL CONDITIONING</div><h1>Train smart. Play strong.</h1>
- <p>Program 8 minggu untuk membangun VO₂max, stamina pertandingan, dan kemampuan pulih setelah sprint.</p>
- <div class="stats"><div class="stat"><strong>8</strong><span>Minggu program</span></div><div class="stat"><strong>67 → 60</strong><span>Target berat (kg)</span></div><div class="stat"><strong>MF</strong><span>Posisi gelandang</span></div></div>
-</section>
-<nav class="nav" aria-label="Navigasi">
- <button class="active" data-tab="home">⌂<br>Home</button><button data-tab="program">▦<br>Program</button><button data-tab="timer">◷<br>Timer</button><button data-tab="progress">↗<br>Progres</button>
-</nav>
-<main>
-<section id="home" class="panel">
- <div class="card"><div class="row"><h2>Dashboard latihan</h2><span class="pill" id="todayLabel">PROGRAM 8 MINGGU</span></div><div class="row"><div><div class="big" id="homeWeek">Minggu 1</div><div class="muted small" id="weekFocus">Adaptasi awal</div></div><div style="text-align:right"><div class="big" id="homeDone">0/7</div><div class="muted small">sesi selesai</div></div></div><div class="progress"><span id="homeBar" style="width:0%"></span></div><button class="btn full" onclick="showTab('program')">Buka program minggu ini</button></div>
- <div class="grid"><div class="card"><div class="muted small">FOKUS UTAMA</div><h3>❤️ VO₂max</h3><div class="muted small">Kapasitas aerobik dan daya tahan intensitas tinggi.</div></div><div class="card"><div class="muted small">KEMAMPUAN</div><h3>⚡ Sprint recovery</h3><div class="muted small">Mampu mengulang sprint dengan jeda pemulihan.</div></div></div>
- <div class="card"><h2>Jadwal mingguan</h2><div id="schedule"></div></div>
- <div class="notice">🛡️ <b>Perhatian ankle:</b> bila pergelangan kaki terasa nyeri saat berlari, melompat, atau sprint, hentikan gerakan pemicu nyeri. Gunakan sepeda statis untuk conditioning dan periksakan bila nyeri berulang.</div>
-</section>
-<section id="program" class="panel hidden">
- <div class="card"><h2>Program 8 minggu</h2><p class="muted small">Pilih minggu untuk melihat target conditioning dan checklist.</p><div class="weekgrid" id="weekButtons"></div></div>
- <div class="card"><span class="pill" id="focusPill">ADAPTASI</span><h2 id="programTitle">Minggu 1</h2><div class="row"><span class="muted">VO₂max interval</span><b id="intervalValue">3 × 3 menit</b></div><div class="row" style="margin-top:12px"><span class="muted">Aerobic endurance</span><b id="aerobicValue">20 menit</b></div><p class="muted small">Recovery antarinterval 3 menit ringan. Interval kerja RPE sekitar 8/10, bukan sprint maksimal.</p></div>
- <div class="card"><div class="row"><h2>Checklist minggu ini</h2><span class="pill" id="weekCount">0/7</span></div><div id="checks"></div></div>
- <div class="warning">Jangan menambahkan sesi sprint terpisah bila latihan sepak bola Kamis sudah berat. Program perlu disesuaikan dengan intensitas sesi dan pemulihanmu.</div>
-</section>
-<section id="timer" class="panel hidden">
- <div class="card"><h2>Interval training timer</h2><p class="muted small">Timer menghitung waktu sesi. Gunakan urutan kerja dan recovery di bawah.</p><div class="timer" id="timerDisplay">00:00</div><div class="timerstatus" id="timerStatus">SIAP LATIHAN</div><div class="actions" style="margin-top:18px"><button class="btn" id="startTimer">Mulai</button><button class="btn secondary" id="pauseTimer" disabled>Jeda</button><button class="btn outline" id="resetTimer">Reset</button></div></div>
- <div class="card"><h3>Panduan VO₂max interval</h3><div class="row"><span>Kerja intensitas tinggi</span><b>3–4 menit</b></div><div class="row" style="margin-top:9px"><span>Recovery ringan</span><b>3 menit</b></div><div class="row" style="margin-top:9px"><span>Intensitas</span><b>RPE 8/10</b></div><p class="muted small">Mulai dengan pemanasan 8 menit dan akhiri pendinginan 4–5 menit. Sepeda statis menjadi pilihan awal yang lebih ramah ankle.</p></div>
- <div class="notice">Timer tidak otomatis mengganti fase interval. Atur pergantian kerja dan recovery berdasarkan panduan program.</div>
-</section>
-<section id="progress" class="panel hidden">
- <div class="card"><h2>Catatan perkembangan</h2><p class="muted small">Simpan data latihan mingguan di perangkat ini.</p>
- <div class="field"><label for="logDate">Tanggal</label><input id="logDate" type="date"></div>
- <div class="field"><label for="logWeight">Berat badan (kg)</label><input id="logWeight" type="number" min="30" max="200" step=".1" placeholder="67"></div>
- <div class="field"><label for="logAnkle">Kondisi pergelangan kaki</label><select id="logAnkle"><option>Tidak sakit</option><option>Kadang sakit</option><option>Sakit</option></select></div>
- <div class="field"><label for="logFatigue">Kelelahan setelah latihan</label><select id="logFatigue"><option>Ringan</option><option selected>Sedang</option><option>Berat</option></select></div>
- <div class="field"><label for="logNote">Catatan performa</label><textarea id="logNote" placeholder="Contoh: masih cepat lelah setelah sprint, pemulihan mulai membaik..."></textarea></div>
- <button class="btn full" id="saveLog">Simpan catatan</button></div>
- <div class="card"><div class="row"><h2>Riwayat</h2><button class="btn outline" id="exportData">Ekspor CSV</button></div><div id="history"><p class="muted small">Belum ada catatan.</p></div></div>
- <div class="card"><h3>Backup data</h3><p class="muted small">Data tersimpan di browser perangkat ini. Ekspor CSV secara berkala agar punya salinan.</p><button class="btn secondary full" id="backupJson">Unduh backup JSON</button></div>
-</section>
-</main>
-<div class="footer">FOOTBALL PERFORMANCE TRACKER · BUILT FOR CONSISTENCY</div>
-</div>
-<script>
-const plans=[
- {day:"Senin",name:"VO₂max Interval",time:"30–37 menit",type:"CARDIO",detail:"Pemanasan 8 menit, interval sesuai minggu, recovery 3 menit, pendinginan 4–5 menit."},
- {day:"Selasa",name:"Gym Strength",time:"35 menit",type:"STRENGTH",detail:"Goblet squat 3×8, Romanian deadlift 3×10, dumbbell bench press 3×10, pull-up 3×6–8, plank 2×40 detik."},
- {day:"Rabu",name:"Aerobic Endurance",time:"20–35 menit",type:"CARDIO",detail:"Sepeda statis RPE 3–4, ritme stabil dan nyaman."},
- {day:"Kamis",name:"Football Training",time:"Sesuai sesi",type:"FOOTBALL",detail:"Passing, pergerakan, pressing, positioning. Sprint hanya bila ankle bebas nyeri dan sesi tidak sudah berat."},
- {day:"Jumat",name:"Recovery & Mobility",time:"15–20 menit",type:"RECOVERY",detail:"Jalan santai, ankle mobility tanpa nyeri, hip mobility, glute bridge, dead bug dan peregangan ringan."},
- {day:"Sabtu",name:"Match Day",time:"Sesuai pertandingan",type:"MATCH",detail:"Pertandingan atau latihan utama. Catat stamina dan kemampuan recovery setelah sprint."},
- {day:"Minggu",name:"Rest & Evaluation",time:"15–20 menit",type:"RECOVERY",detail:"Istirahat aktif, evaluasi kelelahan dan kondisi ankle."}
-];
-const weeks=[
- ["3 × 3 menit","20 menit","Adaptasi awal"],["3 × 4 menit","25 menit","Membangun aerobic base"],["4 × 4 menit","25 menit","Peningkatan VO₂max"],["3 × 4 menit","25 menit","Recovery dan adaptasi"],["4 × 4 menit","30 menit","Penguatan kapasitas aerobik"],["4 × 4 menit","30–35 menit","VO₂max dan stamina"],["4 × 4 menit","25 menit","Football conditioning"],["Evaluasi","20 menit ringan","Tes dan evaluasi hasil"]
-];
-const tasks=["VO₂max interval","Gym strength","Aerobic endurance","Football training","Recovery sebelum pertandingan","Pertandingan / latihan utama","Monitoring ankle dan kelelahan"];
-let currentWeek=1, timerSeconds=0, timerStart=null, timerHandle=null;
-const state=JSON.parse(localStorage.getItem("fpt_state")||'{"checks":{},"logs":[]}');
-function persist(){localStorage.setItem("fpt_state",JSON.stringify(state));}
-function showTab(id){document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("hidden",x.id!==id));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="program")renderProgram();if(id==="home")renderHome();if(id==="progress")renderHistory();}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
-function renderSchedule(){document.getElementById("schedule").innerHTML=plans.map(p=>`<div class="day"><div class="daytag">${p.day.slice(0,3)}</div><div class="dayinfo"><strong>${p.name}</strong><span class="tag">${p.time} · ${p.type}</span></div></div>`).join("");}
-function weekDone(n){return tasks.filter((_,i)=>state.checks[n+"-"+i]).length;}
-function renderHome(){let n=weekDone(currentWeek);document.getElementById("homeWeek").textContent="Minggu "+currentWeek;document.getElementById("weekFocus").textContent=weeks[currentWeek-1][2];document.getElementById("homeDone").textContent=n+"/7";document.getElementById("homeBar").style.width=(n/7*100)+"%";}
-function renderProgram(){document.getElementById("weekButtons").innerHTML=weeks.map((w,i)=>`<button class="weekbtn ${currentWeek===i+1?"active":""}" data-week="${i+1}">Minggu ${i+1}</button>`).join("");document.querySelectorAll("[data-week]").forEach(b=>b.onclick=()=>{currentWeek=+b.dataset.week;renderProgram();renderHome()});let w=weeks[currentWeek-1];document.getElementById("programTitle").textContent="Minggu "+currentWeek;document.getElementById("intervalValue").textContent=w[0];document.getElementById("aerobicValue").textContent=w[1];document.getElementById("focusPill").textContent=w[2].toUpperCase();document.getElementById("checks").innerHTML=tasks.map((t,i)=>`<label class="checkrow"><input type="checkbox" data-check="${i}" ${state.checks[currentWeek+"-"+i]?"checked":""}><span>${t}</span></label>`).join("");document.querySelectorAll("[data-check]").forEach(c=>c.onchange=()=>{state.checks[currentWeek+"-"+c.dataset.check]=c.checked;persist();renderProgram();renderHome()});document.getElementById("weekCount").textContent=weekDone(currentWeek)+"/7";}
-function displayTimer(){let m=String(Math.floor(timerSeconds/60)).padStart(2,"0"),s=String(timerSeconds%60).padStart(2,"0");document.getElementById("timerDisplay").textContent=m+":"+s;}
-function stopTimer(){if(timerHandle)clearInterval(timerHandle);timerHandle=null;timerStart=null;document.getElementById("timerStatus").textContent="DIJEDA";document.getElementById("startTimer").disabled=false;document.getElementById("pauseTimer").disabled=true;}
-document.getElementById("startTimer").onclick=()=>{if(timerHandle)return;document.getElementById("timerStatus").textContent="TIMER BERJALAN";document.getElementById("startTimer").disabled=true;document.getElementById("pauseTimer").disabled=false;timerHandle=setInterval(()=>{timerSeconds++;displayTimer()},1000)};
-document.getElementById("pauseTimer").onclick=stopTimer;
-document.getElementById("resetTimer").onclick=()=>{stopTimer();timerSeconds=0;displayTimer();document.getElementById("timerStatus").textContent="SIAP LATIHAN"};
-document.getElementById("logDate").value=new Date().toISOString().slice(0,10);
-document.getElementById("saveLog").onclick=()=>{let w=document.getElementById("logWeight").value;if(!w){alert("Masukkan berat badan terlebih dahulu.");return;}state.logs.unshift({date:document.getElementById("logDate").value,weight:w,ankle:document.getElementById("logAnkle").value,fatigue:document.getElementById("logFatigue").value,note:document.getElementById("logNote").value});persist();renderHistory();document.getElementById("logNote").value="";alert("Catatan tersimpan di perangkat ini.")};
-function renderHistory(){let el=document.getElementById("history");if(!state.logs.length){el.innerHTML='<p class="muted small">Belum ada catatan.</p>';return;}el.innerHTML=state.logs.map(x=>`<div class="logitem"><div class="row"><b>${x.date}</b><span class="pill">${x.weight} kg</span></div><div class="muted small">Ankle: ${x.ankle} · Kelelahan: ${x.fatigue}</div>${x.note?`<p class="small">${escapeHtml(x.note)}</p>`:""}</div>`).join("");}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-document.getElementById("exportData").onclick=()=>{let rows=[["Tanggal","Berat kg","Ankle","Kelelahan","Catatan"],...state.logs.map(x=>[x.date,x.weight,x.ankle,x.fatigue,x.note])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");download("football-tracker-riwayat.csv",csv,"text/csv;charset=utf-8")};
-document.getElementById("backupJson").onclick=()=>download("football-tracker-backup.json",JSON.stringify(state,null,2),"application/json");
-function download(name,data,type){let a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
-renderSchedule();renderProgram();renderHome();renderHistory();
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
-</script>
-</body></html>
+<body class="min-h-screen bg-[#090D16] text-[#F8FAFC]">
+
+  <!-- App Container -->
+  <div class="flex min-h-screen">
+
+    <!-- Desktop Sidebar (lg+) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-[#111827] border-r border-slate-800/80 z-30">
+      <div class="flex items-center gap-3 px-6 py-5 border-b border-slate-800/80">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00D2FF] to-[#0077FF] flex items-center justify-center shadow-lg glow-blue shrink-0">
+          <!-- Football SVG Icon -->
+          <svg class="w-6 h-6 text-[#090D16]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="12 7 16 10 14.5 15 9.5 15 8 10 12 7"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-black tracking-tight leading-none text-white">MIDFIELD <span class="text-[#00D2FF]">PRO</span></h1>
+          <p class="text-[11px] text-slate-400 mt-1 font-medium">VO₂max &amp; Conditioning</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-5 space-y-1.5" id="desktopNav">
+        <button data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Beranda
+        </button>
+        <button data-nav="program" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          Program Latihan
+        </button>
+        <button data-nav="timer" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6M22 6l-3-3M9 2h6"/></svg>
+          Timer Interaktif
+        </button>
+        <button data-nav="tracking" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Tracking &amp; Analitik
+        </button>
+        <button data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Pengaturan &amp; Data
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-800/80">
+        <div class="bg-[#1A2234] rounded-xl p-3 border border-slate-700/50">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Atlet Pribadi</p>
+          <p class="text-sm font-bold text-white mt-0.5">Bayu Prabowo</p>
+          <p class="text-xs text-slate-300 mt-0.5">Gelandang • 30 thn • Laki-laki</p>
+          <p class="text-xs text-[#00D2FF] mt-0.5" id="sidebarWeightInfo">160 cm • 67 kg → 60 kg</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 lg:ml-64 min-h-screen flex flex-col">
+
+      <!-- Mobile Top Header -->
+      <header class="sticky top-0 z-20 bg-[#090D16]/90 backdrop-blur-md border-b border-slate-800/70 px-4 py-3 flex items-center justify-between lg:px-8">
+        <div class="flex items-center gap-2.5 lg:hidden">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D2FF] to-[#0077FF] flex items-center justify-center">
+            <svg class="w-4 h-4 text-[#090D16]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"/><polygon points="12 7 16 10 14.5 15 9.5 15 8 10 12 7"/>
+            </svg>
+          </div>
+          <span class="font-black text-base tracking-tight">MIDFIELD <span class="text-[#00D2FF]">PRO</span></span>
+        </div>
+        <h2 id="pageTitle" class="hidden lg:block text-lg font-bold text-white">Beranda</h2>
+
+        <div class="flex items-center gap-2">
+          <span id="ankleStatusBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Engkel: Aman
+          </span>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <div class="flex-1 px-4 py-5 lg:px-8 lg:py-6 pb-safe max-w-6xl w-full mx-auto space-y-6">
+
+        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+        <section id="view-dashboard" class="space-y-5">
+          <!-- Profile Summary Card -->
+          <div class="bg-gradient-to-br from-[#1A2234] to-[#111827] border border-slate-700/60 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#00D2FF]">Profil Pemain</span>
+              <h3 class="text-xl font-black text-white mt-0.5">Bayu Prabowo</h3>
+              <p class="text-xs font-semibold text-slate-300 mt-0.5">Gelandang (Midfielder) • 30 Tahun • Laki-laki</p>
+              <p class="text-sm text-slate-300 mt-1">
+                Tinggi <span class="font-semibold text-white">160 cm</span> •
+                Berat Saat Ini <span class="font-semibold text-white" id="dashCurrentWeight">67.0 kg</span> →
+                Target <span class="font-semibold text-[#00D2FF]">60.0 kg</span>
+              </p>
+              <p class="text-xs text-slate-400 mt-1">Jadwal: Sepak Bola (Kam &amp; Sab) • Gym 35 mnt (Sel &amp; Jum)</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="switchView('tracking')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 transition">
+                + Catat Log
+              </button>
+              <button onclick="switchView('program')" class="btn-electric px-4 py-2.5 rounded-xl text-xs">
+                Lihat Program
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <!-- Estimasi VO2max -->
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-400">VO₂max</span>
+                <span id="kpiVo2Badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Estimasi</span>
+              </div>
+              <p class="text-2xl sm:text-3xl font-black text-white mt-2" id="kpiVo2Value">--</p>
+              <p class="text-[11px] text-slate-400 mt-1">mL/kg/min • <button onclick="switchView('tracking')" class="text-[#00D2FF] underline">Hitung / Tes</button></p>
+            </div>
+
+            <!-- Target Stamina 90 Menit -->
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4">
+              <span class="text-xs font-semibold text-slate-400">Target Stamina</span>
+              <p class="text-2xl sm:text-3xl font-black text-[#00D2FF] mt-2">90<span class="text-base font-bold text-slate-400 ml-1">mnt</span></p>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2.5 overflow-hidden">
+                <div id="kpiStaminaBar" class="bg-gradient-to-r from-[#0077FF] to-[#00D2FF] h-full rounded-full transition-all" style="width: 15%"></div>
+              </div>
+            </div>
+
+            <!-- Sesi Selesai -->
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4">
+              <span class="text-xs font-semibold text-slate-400">Sesi Selesai</span>
+              <p class="text-2xl sm:text-3xl font-black text-white mt-2"><span id="kpiCompletedCount">0</span><span class="text-sm font-semibold text-slate-400"> / 16</span></p>
+              <p class="text-[11px] text-slate-400 mt-1">Program 8 minggu + log</p>
+            </div>
+
+            <!-- Status Pemulihan -->
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4">
+              <span class="text-xs font-semibold text-slate-400">Pemulihan Tubuh</span>
+              <p id="kpiRecoveryLabel" class="text-lg sm:text-xl font-black text-emerald-400 mt-2">Siap Latihan</p>
+              <p id="kpiRecoverySub" class="text-[11px] text-slate-400 mt-1">Kelelahan rendah • Aman</p>
+            </div>
+          </div>
+
+          <!-- Today's Recommended Session Card -->
+          <div id="todaySessionCard" class="bg-[#1A2234] border border-[#00D2FF]/30 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 glow-blue">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#00D2FF]">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Rekomendasi Hari Ini (<span id="todayDayName">Senin</span>)
+              </span>
+              <h4 id="todaySessionTitle" class="text-lg font-bold text-white mt-1">VO₂max Interval — Minggu 1</h4>
+              <p id="todaySessionDesc" class="text-xs text-slate-300 mt-1">3 × 3 menit (RPE 8/10) • Istirahat 3 mnt • Utamakan Sepeda Statis jika engkel tidak nyaman.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="todayGuideBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700">Detail</button>
+              <button id="todayStartTimerBtn" class="btn-electric px-4 py-2.5 rounded-xl text-xs">Mulai Timer</button>
+            </div>
+          </div>
+
+          <!-- Charts Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-sm font-bold text-white">Perkembangan Mingguan (Durasi &amp; RPE)</h4>
+                <span class="text-[11px] text-slate-400">7 Sesi Terakhir</span>
+              </div>
+              <div class="h-56 relative">
+                <canvas id="weeklyProgressChart"></canvas>
+              </div>
+            </div>
+
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-sm font-bold text-white">Riwayat Berat Badan &amp; Kelelahan</h4>
+                <span class="text-[11px] text-[#00D2FF]">Target 60 kg</span>
+              </div>
+              <div class="h-56 relative">
+                <canvas id="weightFatigueChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: PROGRAM LATIHAN ==================== -->
+        <section id="view-program" class="hidden-view space-y-5">
+          <!-- Sub-tabs -->
+          <div class="flex overflow-x-auto gap-2 pb-1 no-scrollbar" id="programSubTabs">
+            <button data-subtab="vo2max" class="subtab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition">VO₂max (8 Minggu)</button>
+            <button data-subtab="aerobic" class="subtab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition">Aerobic Endurance</button>
+            <button data-subtab="rsa" class="subtab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition">RSA (Sprint)</button>
+            <button data-subtab="schedule" class="subtab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition">Jadwal Mingguan</button>
+          </div>
+
+          <!-- Sub-tab 1: VO2max 8 Minggu -->
+          <div id="subtab-vo2max" class="space-y-4">
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <h3 class="text-base font-bold text-white">Program VO₂max — 8 Minggu Bertahap</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Utamakan <span class="text-[#00D2FF] font-semibold">Sepeda Statis</span> jika pergelangan kaki belum nyaman berlari.</p>
+              </div>
+              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#0077FF]/20 text-[#00D2FF] border border-[#00D2FF]/30">RPE 8/10 • Rest 3 mnt</span>
+            </div>
+
+            <!-- Week Selector Buttons -->
+            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2" id="vo2WeekSelector"></div>
+
+            <!-- Selected Week Detail Card -->
+            <div id="vo2WeekDetail" class="bg-[#1A2234] border border-slate-700/60 rounded-2xl p-5 space-y-4"></div>
+          </div>
+
+          <!-- Sub-tab 2: Aerobic Endurance -->
+          <div id="subtab-aerobic" class="hidden-view space-y-4">
+            <div class="bg-[#1A2234] border border-slate-700/60 rounded-2xl p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Zona 2 • Pemulihan &amp; Dasar Aerobik</span>
+                  <h3 class="text-lg font-bold text-white mt-0.5">Aerobic Endurance (20–35 Menit)</h3>
+                  <p class="text-xs text-slate-300 mt-1">Intensitas ringan RPE 3–4/10 untuk memperbanyak kapiler darah, memperkuat jantung, dan mempercepat pemulihan antar sprint.</p>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="openGuide('aerobic')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700">Detail Panduan</button>
+                  <button onclick="loadAerobicTimer()" class="btn-electric px-4 py-2.5 rounded-xl text-xs">Mulai Timer 30m</button>
+                </div>
+              </div>
+
+              <!-- Speed & Resistance Guide -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+                <div class="bg-[#111827] rounded-xl p-4 border border-slate-800">
+                  <h4 class="text-xs font-bold text-[#00D2FF] uppercase tracking-wider">Sepeda Statis (Rekomendasi Utama)</h4>
+                  <ul class="text-xs text-slate-300 mt-2 space-y-1.5 list-disc list-inside">
+                    <li>Resistansi: Ringan–Sedang (level 4–6 dari 10).</li>
+                    <li>Cadence (kayuhan): Stabil di 75–85 RPM.</li>
+                    <li>Tes bicara: Masih bisa mengucapkan kalimat penuh dengan nyaman.</li>
+                  </ul>
+                </div>
+                <div class="bg-[#111827] rounded-xl p-4 border border-slate-800">
+                  <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Treadmill (Jika Engkel Bebas Nyeri)</h4>
+                  <ul class="text-xs text-slate-300 mt-2 space-y-1.5 list-disc list-inside">
+                    <li>Incline: 1.0% – 1.5% (menyerupai lari di rumput).</li>
+                    <li>Kecepatan: 7.0 – 8.5 km/jam (jogging santai).</li>
+                    <li>Hentikan dan pindah ke sepeda jika terasa nyeri engkel &gt; 2/10.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Intensity Zones Table -->
+              <div class="overflow-x-auto pt-2">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr class="text-slate-400 border-b border-slate-700">
+                      <th class="py-2 pr-3">Zona</th>
+                      <th class="py-2 pr-3">Nama</th>
+                      <th class="py-2 pr-3">% HR Maks</th>
+                      <th class="py-2 pr-3">RPE</th>
+                      <th class="py-2">Kegunaan Sepak Bola</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800 text-slate-200">
+                    <tr><td class="py-2.5 font-bold text-slate-400">Z1</td><td>Pemulihan Aktif</td><td>50–60%</td><td>1–2</td><td>Pendinginan, buang asam laktat</td></tr>
+                    <tr class="bg-emerald-500/10"><td class="py-2.5 font-bold text-emerald-400">Z2</td><td class="font-semibold text-white">Aerobik Dasar</td><td>60–70%</td><td>3–4</td><td>Daya tahan 90 menit, pembakaran lemak</td></tr>
+                    <tr><td class="py-2.5 font-bold text-[#00D2FF]">Z3</td><td>Tempo / Aerobik Sedang</td><td>70–80%</td><td>5–6</td><td>Ritme permainan gelandang</td></tr>
+                    <tr><td class="py-2.5 font-bold text-amber-400">Z4</td><td>Ambang Laktat</td><td>80–90%</td><td>7–8</td><td>Tahan intensitas tinggi &amp; VO₂max</td></tr>
+                    <tr><td class="py-2.5 font-bold text-red-400">Z5</td><td>Maksimal / Sprint</td><td>90–100%</td><td>9–10</td><td>RSA &amp; sprint eksplosif</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-tab 3: RSA (Sprint) -->
+          <div id="subtab-rsa" class="hidden-view space-y-4">
+            <div class="bg-[#1A2234] border border-slate-700/60 rounded-2xl p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">Repeated Sprint Ability (RSA)</span>
+                  <h3 class="text-lg font-bold text-white mt-0.5">Protokol Sprint 6 Detik / Pemulihan 54 Detik</h3>
+                  <p class="text-xs text-slate-300 mt-1">Mulai dari <span class="font-bold text-white">6 repetisi</span>, naik bertahap hingga 8–10 repetisi. <strong class="text-amber-400">Jangan</strong> menambah beban sprint berlebihan di luar sesi sepak bola.</p>
+                </div>
+                <button onclick="openGuide('rsa')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700 shrink-0">Detail Panduan</button>
+              </div>
+
+              <!-- Safety Gate Checkbox -->
+              <label class="flex items-start gap-3 p-4 rounded-xl bg-[#111827] border border-amber-500/40 cursor-pointer">
+                <input type="checkbox" id="rsaSafetyCheck" class="mt-0.5 w-5 h-5 rounded accent-[#00D2FF]" />
+                <div>
+                  <p class="text-sm font-bold text-white">Pergelangan kaki saya bebas nyeri hari ini</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Wajib dicentang sebelum memulai sprint lari. Jika belum nyaman, gunakan alternatif <span class="text-[#00D2FF] font-semibold">Sprint Sepeda Statis</span> (resistansi tinggi).</p>
+                </div>
+              </label>
+
+              <!-- Reps Selector -->
+              <div class="flex items-center justify-between flex-wrap gap-3 bg-[#111827] p-4 rounded-xl border border-slate-800">
+                <div>
+                  <label class="text-xs font-semibold text-slate-400 block">Pilih Jumlah Repetisi</label>
+                  <select id="rsaRepsSelect" class="mt-1 bg-slate-800 border border-slate-700 text-white text-sm font-bold rounded-lg px-3 py-2 focus:outline-none focus:border-[#00D2FF]">
+                    <option value="6">6 Repetisi (Minggu Awal • 6 mnt)</option>
+                    <option value="8">8 Repetisi (Menengah • 8 mnt)</option>
+                    <option value="10">10 Repetisi (Lanjutan • 10 mnt)</option>
+                  </select>
+                </div>
+                <div class="flex gap-2">
+                  <button id="btnStartRsaBike" onclick="loadRsaTimer('bike')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-[#00D2FF] border border-[#00D2FF]/40">
+                    Alternatif Sepeda
+                  </button>
+                  <button id="btnStartRsaRun" onclick="loadRsaTimer('run')" class="btn-electric px-4 py-2.5 rounded-xl text-xs">
+                    Mulai Sprint Lari
+                  </button>
+                </div>
+              </div>
+              <p id="rsaWarningText" class="text-xs text-amber-400 font-medium hidden">⚠️ Timer sprint lari dikunci karena kotak keamanan pergelangan kaki belum dicentang.</p>
+            </div>
+          </div>
+
+          <!-- Sub-tab 4: Jadwal Mingguan -->
+          <div id="subtab-schedule" class="hidden-view space-y-4">
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white">Jadwal Latihan Mingguan</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Maksimal <span class="text-[#00D2FF] font-semibold">2 sesi berat</span> (di luar sepak bola) agar tidak overtraining.</p>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Beban Optimal</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="weeklyScheduleGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: TIMER INTERAKTIF ==================== -->
+        <section id="view-timer" class="hidden-view space-y-5">
+          <div class="max-w-xl mx-auto bg-[#111827] border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-6" id="timerCard">
+            <!-- Preset Selector & Mute -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex-1">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Preset Latihan</label>
+                <select id="timerPresetSelect" class="mt-1 w-full bg-[#1A2234] border border-slate-700 text-white text-xs sm:text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#00D2FF]">
+                  <option value="vo2_1">VO₂max M1: 3 × 3 mnt (Rest 3 mnt)</option>
+                  <option value="vo2_2">VO₂max M2: 3 × 4 mnt (Rest 3 mnt)</option>
+                  <option value="vo2_3">VO₂max M3: 4 × 4 mnt (Rest 3 mnt)</option>
+                  <option value="vo2_4">VO₂max M4 Deload: 3 × 4 mnt (Rest 3 mnt)</option>
+                  <option value="vo2_5">VO₂max M5-7: 4 × 4 mnt (Rest 3 mnt)</option>
+                  <option value="vo2_8">VO₂max M8 Ringan: 2 × 3 mnt (Rest 3 mnt)</option>
+                  <option value="aerobic_30">Aerobic Endurance: 30 mnt Zona 2</option>
+                  <option value="rsa_6">RSA: 6 × (6s Sprint / 54s Rest)</option>
+                </select>
+              </div>
+              <button id="muteToggleBtn" title="Toggle Suara" class="mt-5 p-2.5 rounded-xl bg-[#1A2234] border border-slate-700 text-[#00D2FF] hover:bg-slate-800">
+                <svg id="muteIconOn" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <svg id="muteIconOff" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              </button>
+            </div>
+
+            <!-- Circular Progress Timer -->
+            <div class="flex flex-col items-center justify-center relative py-2">
+              <svg class="w-60 h-60 sm:w-64 sm:h-64 -rotate-90" viewBox="0 0 220 220">
+                <circle cx="110" cy="110" r="96" fill="none" stroke="#1A2234" stroke-width="14" />
+                <circle id="timerRing" cx="110" cy="110" r="96" fill="none" stroke="#00D2FF" stroke-width="14" stroke-linecap="round"
+                  stroke-dasharray="603.19" stroke-dashoffset="0" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="timerPhaseBadge" class="text-[11px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-slate-800 text-amber-400 mb-2">Siap Mulai</span>
+                <div id="timerDisplay" class="text-5xl sm:text-6xl font-black tracking-tight tabular-nums text-white">08:00</div>
+                <p id="timerRoundText" class="text-xs font-semibold text-slate-400 mt-2">Pemanasan • Interval 1/3</p>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="grid grid-cols-4 gap-2.5">
+              <button id="timerResetBtn" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700">Reset</button>
+              <button id="timerStartPauseBtn" class="col-span-2 btn-electric py-3 rounded-xl text-sm">Mulai</button>
+              <button id="timerSkipBtn" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700">Lewati</button>
+            </div>
+
+            <!-- Phase Queue Preview -->
+            <div class="bg-[#1A2234] rounded-2xl p-4 border border-slate-700/50">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Urutan Fase Sesi</h4>
+              <div id="timerQueueList" class="space-y-1.5 max-h-36 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: TRACKING & ANALITIK ==================== -->
+        <section id="view-tracking" class="hidden-view space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Log Form -->
+            <form id="trackingForm" class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-4">
+              <h3 class="text-base font-bold text-white">Catat Log Latihan &amp; Kondisi</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-xs text-slate-400 font-semibold">Tanggal</label>
+                  <input type="date" id="logDate" required class="mt-1 w-full bg-[#1A2234] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="text-xs text-slate-400 font-semibold">Berat Badan (kg)</label>
+                  <input type="number" step="0.1" id="logWeight" placeholder="67.0" required class="mt-1 w-full bg-[#1A2234] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="text-xs text-slate-400 font-semibold">Jenis Sesi</label>
+                  <select id="logType" class="mt-1 w-full bg-[#1A2234] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                    <option>VO₂max Interval</option>
+                    <option>Gym &amp; Kekuatan</option>
+                    <option>Aerobic Endurance</option>
+                    <option>Sepak Bola / Pertandingan</option>
+                    <option>RSA Sprint</option>
+                    <option>Pemulihan Aktif</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-xs text-slate-400 font-semibold">Durasi (menit)</label>
+                  <input type="number" id="logDuration" placeholder="35" required class="mt-1 w-full bg-[#1A2234] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="text-xs text-slate-400 font-semibold">RPE Latihan (1–10)</label>
+                  <input type="number" min="1" max="10" id="logRpe" placeholder="8" required class="mt-1 w-full bg-[#1A2234] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="text-xs text-slate-400 font-semibold">Kelelahan (1–10)</label>
+                  <input type="number" min="1" max="10" id="logFatigue" placeholder="4" required class="mt-1 w-full bg-[#1A2234] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+                </div>
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 font-semibold">Kondisi Pergelangan Kaki</label>
+                <select id="logAnkle" class="mt-1 w-full bg-[#1A2234] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                  <option value="Aman">Aman (Bebas Nyeri)</option>
+                  <option value="Nyeri Ringan">Nyeri Ringan (Utamakan Sepeda)</option>
+                  <option value="Nyeri Sedang">Nyeri Sedang (Hindari Lari/Lompat)</option>
+                  <option value="Berat">Berat (Istirahat Total / Medis)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 font-semibold">Catatan Performa</label>
+                <textarea id="logNotes" rows="2" placeholder="Misal: Napas stabil di interval 3..." class="mt-1 w-full bg-[#1A2234] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white"></textarea>
+              </div>
+              <button type="submit" class="w-full btn-electric py-3 rounded-xl text-sm">Simpan Log Latihan</button>
+            </form>
+
+            <!-- VO2max Estimator & Actual Test -->
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white">Kalkulator &amp; Tes VO₂max</h3>
+                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#0077FF]/20 text-[#00D2FF]">Estimasi vs Aktual</span>
+              </div>
+              <p class="text-xs text-slate-400">Aplikasi ini membedakan hasil <strong class="text-amber-400">Estimasi</strong> dengan <strong class="text-emerald-400">Tes Aktual</strong> tanpa klaim palsu.</p>
+
+              <!-- Cooper Test 12 min -->
+              <div class="bg-[#1A2234] rounded-xl p-4 border border-slate-700/60 space-y-2.5">
+                <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Tes Cooper 12 Menit (Tes Aktual)</h4>
+                <div class="flex gap-2">
+                  <input type="number" id="cooperDistance" placeholder="Jarak tempuh (meter), cth: 2400" class="flex-1 bg-[#111827] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+                  <button onclick="calcCooper()" class="btn-electric px-4 py-2 rounded-xl text-xs shrink-0">Hitung</button>
+                </div>
+              </div>
+
+              <!-- Uth-Sorensen HR Formula -->
+              <div class="bg-[#1A2234] rounded-xl p-4 border border-slate-700/60 space-y-2.5">
+                <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Rumus Uth–Sørensen (Estimasi HR)</h4>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="number" id="hrMaxInput" placeholder="HR Maks (cth: 190)" value="190" class="bg-[#111827] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+                  <input type="number" id="hrRestInput" placeholder="HR Istirahat (cth: 62)" class="bg-[#111827] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+                </div>
+                <button onclick="calcUth()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-[#00D2FF] border border-[#00D2FF]/30">Hitung Estimasi VO₂max</button>
+              </div>
+
+              <div id="vo2ResultBox" class="hidden p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-sm font-bold text-emerald-300 text-center"></div>
+            </div>
+          </div>
+
+          <!-- History Table -->
+          <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5">
+            <h3 class="text-base font-bold text-white mb-3">Riwayat Latihan Tersimpan</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="text-slate-400 border-b border-slate-700">
+                    <th class="py-2 pr-3">Tanggal</th>
+                    <th class="py-2 pr-3">Sesi</th>
+                    <th class="py-2 pr-3">BB</th>
+                    <th class="py-2 pr-3">Durasi</th>
+                    <th class="py-2 pr-3">RPE</th>
+                    <th class="py-2 pr-3">Engkel</th>
+                    <th class="py-2">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody" class="divide-y divide-slate-800 text-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: PENGATURAN & DATA ==================== -->
+        <section id="view-settings" class="hidden-view space-y-5 max-w-2xl">
+          <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-4">
+            <h3 class="text-base font-bold text-white">Manajemen Data &amp; Backup (Offline)</h3>
+            <p class="text-xs text-slate-400">Semua data disimpan secara lokal di perangkat Anda (localStorage) tanpa dikirim ke server mana pun.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="exportCSV()" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#1A2234] hover:bg-slate-700 border border-slate-700 text-sm font-bold text-white">
+                Ekspor ke CSV
+              </button>
+              <button onclick="exportJSON()" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#1A2234] hover:bg-slate-700 border border-[#00D2FF]/40 text-sm font-bold text-[#00D2FF]">
+                Backup JSON
+              </button>
+            </div>
+
+            <div class="bg-[#1A2234] border border-slate-700 rounded-xl p-4 space-y-2">
+              <label class="text-xs font-bold text-slate-300 block">Restore Backup JSON</label>
+              <input type="file" id="restoreJsonInput" accept="application/json" onchange="importJSON(event)" class="text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0077FF] file:text-white hover:file:bg-[#00D2FF] hover:file:text-[#090D16]" />
+            </div>
+
+            <div class="pt-3 border-t border-slate-800">
+              <button onclick="openResetModal()" class="py-2.5 px-4 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-xs font-bold text-red-400">
+                Reset Semua Data Aplikasi
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-2">
+            <h3 class="text-sm font-bold text-white">Panduan Instalasi PWA (Android &amp; Laptop)</h3>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+              <li><strong class="text-white">Android (Chrome):</strong> Ketuk menu titik tiga (⋮) → pilih <em>"Tambahkan ke Layar Utama"</em> atau <em>"Instal Aplikasi"</em>.</li>
+              <li><strong class="text-white">Laptop (Chrome/Edge):</strong> Klik ikon instal di sisi kanan address bar untuk memasang sebagai aplikasi desktop.</li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-[#111827]/95 backdrop-blur-md border-t border-slate-800/90 z-30 flex items-center justify-around px-1 py-2" id="mobileNav">
+      <button data-nav="dashboard" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Beranda
+      </button>
+      <button data-nav="program" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        Program
+      </button>
+      <button data-nav="timer" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6M22 6l-3-3M9 2h6"/></svg>
+        Timer
+      </button>
+      <button data-nav="tracking" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        Tracking
+      </button>
+      <button data-nav="settings" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Data
+      </button>
+    </nav>
+  </div>
+
+  <!-- Detail Panduan Latihan Modal -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#111827] border border-slate-700 w-full sm:max-w-xl max-h-[90vh] rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+        <h3 id="guideModalTitle" class="text-base font-bold text-white">Detail Panduan Latihan</h3>
+        <button onclick="closeGuide()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+      </div>
+      <div id="guideModalBody" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-200"></div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-slate-700 w-full max-w-sm rounded-2xl p-5 space-y-4">
+      <h3 class="text-base font-bold text-white">Konfirmasi Reset Data</h3>
+      <p class="text-xs text-slate-300">Seluruh riwayat latihan, checklist minggu, dan skor VO₂max akan dihapus permanen dari perangkat ini.</p>
+      <div class="flex gap-2 justify-end">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold text-white">Batal</button>
+        <button onclick="confirmResetData()" class="px-4 py-2 rounded-xl bg-red-600 text-xs font-bold text-white">Ya, Hapus Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#1A2234] border border-[#00D2FF]/50 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl"></div>
+
+  <script>
+    // ==================== PWA MANIFEST (INLINE DYNAMIC) ====================
+    (function setupManifest() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#090D16"/><circle cx="96" cy="96" r="56" fill="none" stroke="#00D2FF" stroke-width="12"/><polygon points="96,56 128,80 116,120 76,120 64,80" fill="#0077FF"/></svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+      const manifest = {
+        name: 'MIDFIELD PRO — Football VO₂max & Conditioning',
+        short_name: 'MIDFIELD PRO',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#090D16',
+        theme_color: '#00D2FF',
+        icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+
+    // ==================== DATA & STATE ====================
+    const STORAGE_KEY = 'midfield_pro_v1';
+
+    const VO2_PROGRAM = [
+      { week: 1, title: 'Minggu 1 — Adaptasi Awal', sets: 3, workMin: 3, restMin: 3, rpe: '8/10', preset: 'vo2_1', tag: 'Adaptasi', goal: 'Membangun kebiasaan ritme interval tinggi tanpa membuat otot kelelahan berlebih.' },
+      { week: 2, title: 'Minggu 2 — Peningkatan Durasi', sets: 3, workMin: 4, restMin: 3, rpe: '8/10', preset: 'vo2_2', tag: 'Progresi', goal: 'Memperpanjang waktu di zona intensitas tinggi (85–95% HR maks).' },
+      { week: 3, title: 'Minggu 3 — Beban Puncak 1', sets: 4, workMin: 4, restMin: 3, rpe: '8/10', preset: 'vo2_3', tag: 'Puncak', goal: 'Mencapai standar emas protokol Norwegian 4×4 untuk ekspansi volume jantung.' },
+      { week: 4, title: 'Minggu 4 — Deload Pemulihan', sets: 3, workMin: 4, restMin: 3, rpe: '7–8/10', preset: 'vo2_4', tag: 'Deload', goal: 'Menurunkan volume agar tubuh beradaptasi dan menghindari cedera engkel.' },
+      { week: 5, title: 'Minggu 5 — Progresi Kuat 1', sets: 4, workMin: 4, restMin: 3, rpe: '8/10', preset: 'vo2_5', tag: 'Puncak', goal: 'Meningkatkan efisiensi oksigen untuk mempertahankan tempo permainan 90 menit.' },
+      { week: 6, title: 'Minggu 6 — Progresi Kuat 2', sets: 4, workMin: 4, restMin: 3, rpe: '8/10', preset: 'vo2_5', tag: 'Puncak', goal: 'Konsistensi daya kayuh/kecepatan yang sama dari interval 1 hingga 4.' },
+      { week: 7, title: 'Minggu 7 — Puncak Aerobik', sets: 4, workMin: 4, restMin: 3, rpe: '8/10', preset: 'vo2_5', tag: 'Puncak', goal: 'Memaksimalkan kapasitas VO₂max sebelum minggu evaluasi.' },
+      { week: 8, title: 'Minggu 8 — Latihan Ringan & Evaluasi', sets: 2, workMin: 3, restMin: 3, rpe: '6–7/10', preset: 'vo2_8', tag: 'Evaluasi', goal: 'Menjaga kesegaran tubuh sebelum melakukan tes ulang (Cooper 12 mnt).' }
+    ];
+
+    const WEEKLY_SCHEDULE = [
+      { day: 'Senin', title: 'VO₂max Interval', load: 'Berat', color: 'red', desc: 'Sesuai minggu aktif (M1–M8). Pemanasan 8 mnt, rest 3 mnt. Utamakan Sepeda Statis.' },
+      { day: 'Selasa', title: 'Gym & Kekuatan (35 mnt)', load: 'Sedang', color: 'amber', desc: 'Kaki, core, & stabilitas pergelangan kaki. Fokus kualitas gerakan.' },
+      { day: 'Rabu', title: 'Aerobic Endurance Ringan', load: 'Ringan', color: 'emerald', desc: '20–35 mnt Zona 2 (RPE 3–4/10). Memperlancar pemulihan otot.' },
+      { day: 'Kamis', title: 'Sepak Bola (Latihan)', load: 'Berat', color: 'red', desc: 'Sesi lapangan. Jaga hidrasi dan perhatikan kondisi engkel.' },
+      { day: 'Jumat', title: 'Pemulihan / Gym Ringan (35 mnt)', load: 'Ringan', color: 'emerald', desc: 'Mobilitas, peregangan, core ringan. Siapkan tenaga untuk Sabtu.' },
+      { day: 'Sabtu', title: 'Sepak Bola / Pertandingan', load: 'Berat', color: 'red', desc: 'Pertandingan utama. Lakukan pendinginan 5–10 mnt setelah laga.' },
+      { day: 'Minggu', title: 'Istirahat Total', load: 'Rest', color: 'slate', desc: 'Tidur cukup, nutrisi seimbang, hidrasi optimal.' }
+    ];
+
+    const GUIDES = {
+      vo2max: {
+        name: 'VO₂max Interval (Norwegian 4×4 / Progresif)',
+        benefit: 'Meningkatkan kapasitas maksimal jantung memompa darah beroksigen sehingga tidak cepat kehabisan napas di babak kedua.',
+        physio: 'Meningkatkan stroke volume jantung dan kepadatan mitokondria otot untuk mempercepat pemulihan antar sprint.',
+        steps: '1. Pemanasan 8 menit santai (RPE 3–4).\n2. Masuk interval kerja 3 atau 4 menit pada RPE 8/10 (napas berat, sulit bicara kalimat).\n3. Istirahat aktif 3 menit (kayuhan/jalan sangat pelan).\n4. Ulangi sesuai jumlah set minggu berjalan.\n5. Pendinginan 4–5 menit.',
+        duration: '25–35 menit total (termasuk pemanasan & pendinginan).',
+        rpe: '8/10 saat kerja, 2–3/10 saat istirahat.',
+        rest: '3 menit aktif di antara setiap interval kerja.',
+        mistakes: 'Memulai interval 1 terlalu keras (all-out 10/10) sehingga drop di interval akhir; berhenti total saat istirahat.',
+        alternative: 'Gunakan Sepeda Statis (resistansi sedang-tinggi, cadence 85–95 RPM) agar bebas benturan pada pergelangan kaki.'
+      },
+      aerobic: {
+        name: 'Aerobic Endurance (Zona 2)',
+        benefit: 'Memperkuat dasar stamina 90 menit dan membantu penurunan berat badan dari 67 kg ke 60 kg secara berkelanjutan.',
+        physio: 'Meningkatkan oksidasi lemak dan jaringan kapiler di sekitar serat otot.',
+        steps: '1. Mulai dengan tempo sangat nyaman.\n2. Pertahankan intensitas stabil di RPE 3–4/10 selama 20–35 menit.\n3. Pastikan masih bisa berbicara kalimat penuh (talk test).\n4. Akhiri dengan peregangan betis dan paha 3–5 menit.',
+        duration: '20–35 menit.',
+        rpe: '3–4/10.',
+        rest: 'Kontinu tanpa jeda istirahat.',
+        mistakes: 'Berlatih terlalu cepat hingga masuk zona 3–4 sehingga tubuh kelelahan untuk sesi sepak bola.',
+        alternative: 'Sepeda statis level 4–6 pada 75–85 RPM adalah pilihan paling aman untuk pergelangan kaki.'
+      },
+      rsa: {
+        name: 'Repeated Sprint Ability (RSA 6s / 54s)',
+        benefit: 'Melatih kemampuan melakukan sprint berulang kali saat transisi menyerang/bertahan di sepak bola.',
+        physio: 'Meningkatkan resintesis phosphocreatine (PCr) dan toleransi asam laktat.',
+        steps: '1. Pastikan engkel BEBAS NYERI.\n2. Pemanasan dinamis 8–10 menit.\n3. Sprint maksimal 6 detik.\n4. Istirahat aktif/jalan pelan 54 detik.\n5. Ulangi 6 repetisi (naik bertahap hingga 8–10 repetisi).',
+        duration: '15–20 menit total.',
+        rpe: '9–10/10 saat sprint 6 detik.',
+        rest: '54 detik di antara setiap sprint.',
+        mistakes: 'Melakukan sprint saat pergelangan kaki nyeri; melakukan terlalu sering di luar jadwal sepak bola.',
+        alternative: 'Lakukan sprint 6 detik di Sepeda Statis dengan resistansi berat sambil tetap duduk atau berdiri stabil.'
+      }
+    };
+
+    const defaultState = {
+      currentWeight: 67.0,
+      vo2max: null, // { value, type: 'Estimasi' | 'Tes Aktual', date }
+      completedWeeks: {}, // { 1: true, ... }
+      logs: [
+        { id: 1, date: '2026-12-26', type: 'Sepak Bola / Pertandingan', weight: 67.2, duration: 75, rpe: 8, fatigue: 6, ankle: 'Aman', notes: 'Stamina cukup baik hingga menit 65.' },
+        { id: 2, date: '2026-12-28', type: 'Aerobic Endurance', weight: 67.0, duration: 30, rpe: 4, fatigue: 3, ankle: 'Aman', notes: 'Sepeda statis 80 RPM stabil.' },
+        { id: 3, date: '2026-12-29', type: 'VO₂max Interval', weight: 67.0, duration: 28, rpe: 8, fatigue: 4, ankle: 'Aman', notes: '3x3 mnt selesai di sepeda statis.' }
+      ]
+    };
+
+    let state = loadState();
+    let selectedWeek = 1;
+    let weeklyChart = null;
+    let weightChart = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        return { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
+      } catch {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // ==================== NAVIGATION ====================
+    const viewTitles = {
+      dashboard: 'Beranda',
+      program: 'Program Latihan',
+      timer: 'Timer Interaktif',
+      tracking: 'Tracking & Analitik',
+      settings: 'Pengaturan & Data'
+    };
+
+    function switchView(name) {
+      document.querySelectorAll('main section[id^="view-"]').forEach(el => el.classList.add('hidden-view'));
+      document.getElementById('view-' + name).classList.remove('hidden-view');
+      document.getElementById('pageTitle').textContent = viewTitles[name] || 'MIDFIELD PRO';
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === name;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${active ? 'bg-[#0077FF]/20 text-[#00D2FF] border border-[#00D2FF]/30' : 'text-slate-400 hover:bg-slate-800/60 hover:text-white'}`;
+      });
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === name;
+        btn.className = `mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold transition-all ${active ? 'text-[#00D2FF] bg-[#0077FF]/15' : 'text-slate-400'}`;
+      });
+
+      if (name === 'dashboard') renderDashboard();
+      if (name === 'tracking') renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.nav));
+    });
+
+    // Program Sub-tabs
+    function switchSubTab(sub) {
+      ['vo2max', 'aerobic', 'rsa', 'schedule'].forEach(k => {
+        document.getElementById('subtab-' + k).classList.toggle('hidden-view', k !== sub);
+      });
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        const active = btn.dataset.subtab === sub;
+        btn.className = `subtab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${active ? 'bg-[#00D2FF] text-[#090D16]' : 'bg-[#111827] text-slate-300 border border-slate-800'}`;
+      });
+    }
+    document.querySelectorAll('.subtab-btn').forEach(btn => btn.addEventListener('click', () => switchSubTab(btn.dataset.subtab)));
+
+    // ==================== DASHBOARD ====================
+    function renderDashboard() {
+      const latest = state.logs[state.logs.length - 1];
+      const currentW = latest ? latest.weight : state.currentWeight;
+      document.getElementById('dashCurrentWeight').textContent = `${Number(currentW).toFixed(1)} kg`;
+      document.getElementById('sidebarWeightInfo').textContent = `160 cm • ${Number(currentW).toFixed(1)} kg → 60 kg`;
+
+      // VO2max KPI
+      if (state.vo2max) {
+        document.getElementById('kpiVo2Value').textContent = state.vo2max.value;
+        const b = document.getElementById('kpiVo2Badge');
+        b.textContent = state.vo2max.type;
+        b.className = state.vo2max.type === 'Tes Aktual'
+          ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+          : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+      }
+
+      // Completed Sessions
+      const wkDone = Object.values(state.completedWeeks).filter(Boolean).length;
+      const totalDone = wkDone + state.logs.length;
+      document.getElementById('kpiCompletedCount').textContent = totalDone;
+      const pct = Math.min(100, Math.round((totalDone / 16) * 100));
+      document.getElementById('kpiStaminaBar').style.width = `${Math.max(10, pct)}%`;
+
+      // Recovery & Ankle Status
+      const ankle = latest ? latest.ankle : 'Aman';
+      const fatigue = latest ? latest.fatigue : 3;
+      const badge = document.getElementById('ankleStatusBadge');
+      const recLabel = document.getElementById('kpiRecoveryLabel');
+      const recSub = document.getElementById('kpiRecoverySub');
+
+      if (ankle.includes('Sedang') || ankle === 'Berat' || fatigue >= 8) {
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-red-500/15 text-red-400 border border-red-500/30';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>Engkel: ${ankle}`;
+        recLabel.textContent = 'Waspada';
+        recLabel.className = 'text-lg sm:text-xl font-black text-red-400 mt-2';
+        recSub.textContent = `Kelelahan ${fatigue}/10 • Kurangi beban`;
+      } else if (ankle.includes('Ringan') || fatigue >= 6) {
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Engkel: ${ankle}`;
+        recLabel.textContent = 'Moderat';
+        recLabel.className = 'text-lg sm:text-xl font-black text-amber-400 mt-2';
+        recSub.textContent = `Kelelahan ${fatigue}/10 • Sepeda statis`;
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Engkel: Aman`;
+        recLabel.textContent = 'Siap Latihan';
+        recLabel.className = 'text-lg sm:text-xl font-black text-emerald-400 mt-2';
+        recSub.textContent = `Kelelahan ${fatigue}/10 • Optimal`;
+      }
+
+      // Today's recommendation based on weekday
+      const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const dName = days[new Date().getDay()];
+      const todayPlan = WEEKLY_SCHEDULE.find(s => s.day === dName) || WEEKLY_SCHEDULE[0];
+      document.getElementById('todayDayName').textContent = dName;
+      document.getElementById('todaySessionTitle').textContent = todayPlan.title;
+      document.getElementById('todaySessionDesc').textContent = todayPlan.desc;
+      document.getElementById('todayGuideBtn').onclick = () => openGuide(dName === 'Rabu' ? 'aerobic' : 'vo2max');
+      document.getElementById('todayStartTimerBtn').onclick = () => {
+        switchView('timer');
+        if (dName === 'Rabu') loadPreset('aerobic_30');
+        else loadPreset('vo2_1');
+      };
+
+      renderCharts();
+    }
+
+    function renderCharts() {
+      const recent = state.logs.slice(-7);
+      const labels = recent.map(l => l.date.slice(5));
+      const durations = recent.map(l => l.duration);
+      const rpes = recent.map(l => l.rpe);
+      const weights = recent.map(l => l.weight);
+      const fatigues = recent.map(l => l.fatigue);
+
+      if (weeklyChart) weeklyChart.destroy();
+      const ctx1 = document.getElementById('weeklyProgressChart').getContext('2d');
+      weeklyChart = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Durasi (mnt)', data: durations, backgroundColor: 'rgba(0, 210, 255, 0.7)', borderRadius: 6, yAxisID: 'y' },
+            { label: 'RPE', data: rpes, type: 'line', borderColor: '#F59E0B', backgroundColor: '#F59E0B', tension: 0.35, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#CBD5E1', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#94A3B8' }, grid: { display: false } },
+            y: { ticks: { color: '#94A3B8' }, grid: { color: '#1E293B' } },
+            y1: { position: 'right', min: 0, max: 10, ticks: { color: '#F59E0B' }, grid: { display: false } }
+          }
+        }
+      });
+
+      if (weightChart) weightChart.destroy();
+      const ctx2 = document.getElementById('weightFatigueChart').getContext('2d');
+      weightChart = new Chart(ctx2, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Berat Badan (kg)', data: weights, borderColor: '#00D2FF', backgroundColor: 'rgba(0,210,255,0.1)', fill: true, tension: 0.35, yAxisID: 'y' },
+            { label: 'Kelelahan (1-10)', data: fatigues, borderColor: '#EF4444', tension: 0.35, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#CBD5E1', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#94A3B8' }, grid: { display: false } },
+            y: { ticks: { color: '#94A3B8' }, grid: { color: '#1E293B' }, suggestedMin: 58, suggestedMax: 70 },
+            y1: { position: 'right', min: 0, max: 10, ticks: { color: '#EF4444' }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // ==================== VO2MAX 8-WEEK PROGRAM ====================
+    function renderVo2Weeks() {
+      const sel = document.getElementById('vo2WeekSelector');
+      sel.innerHTML = VO2_PROGRAM.map(w => {
+        const active = w.week === selectedWeek;
+        const done = !!state.completedWeeks[w.week];
+        return `<button onclick="selectVo2Week(${w.week})" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition relative ${active ? 'bg-[#00D2FF] text-[#090D16] border-[#00D2FF]' : 'bg-[#111827] text-slate-300 border-slate-800 hover:border-slate-600'}">
+          M${w.week} ${done ? '<span class="ml-0.5 text-emerald-500">✓</span>' : ''}
+        </button>`;
+      }).join('');
+
+      const w = VO2_PROGRAM.find(x => x.week === selectedWeek);
+      const isDone = !!state.completedWeeks[w.week];
+      document.getElementById('vo2WeekDetail').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#00D2FF]">${w.tag} • RPE ${w.rpe}</span>
+            <h4 class="text-lg font-black text-white mt-0.5">${w.title}</h4>
+          </div>
+          <label class="inline-flex items-center gap-2 bg-[#111827] px-3 py-2 rounded-xl border border-slate-700 cursor-pointer text-xs font-bold ${isDone ? 'text-emerald-400' : 'text-slate-300'}">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleWeekDone(${w.week}, this.checked)" class="w-4 h-4 accent-emerald-500" />
+            Tandai Selesai
+          </label>
+        </div>
+        <p class="text-xs text-slate-300">${w.goal}</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-[#111827] p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 uppercase font-bold">Pemanasan</span><p class="text-sm font-black text-white mt-0.5">8 mnt</p></div>
+          <div class="bg-[#111827] p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 uppercase font-bold">Interval</span><p class="text-sm font-black text-[#00D2FF] mt-0.5">${w.sets} × ${w.workMin} mnt</p></div>
+          <div class="bg-[#111827] p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 uppercase font-bold">Istirahat</span><p class="text-sm font-black text-amber-400 mt-0.5">${w.restMin} mnt</p></div>
+          <div class="bg-[#111827] p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 uppercase font-bold">Pendinginan</span><p class="text-sm font-black text-emerald-400 mt-0.5">4–5 mnt</p></div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="openGuide('vo2max')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700">Detail Panduan</button>
+          <button onclick="startVo2Timer('${w.preset}')" class="btn-electric px-5 py-2.5 rounded-xl text-xs">Mulai Timer Minggu ${w.week}</button>
+        </div>
+      `;
+    }
+
+    function selectVo2Week(wk) { selectedWeek = wk; renderVo2Weeks(); }
+    function toggleWeekDone(wk, val) {
+      state.completedWeeks[wk] = val;
+      saveState();
+      renderVo2Weeks();
+      renderDashboard();
+      showToast(val ? `Minggu ${wk} ditandai selesai!` : `Minggu ${wk} dibatalkan.`);
+    }
+    function startVo2Timer(presetKey) {
+      switchView('timer');
+      document.getElementById('timerPresetSelect').value = presetKey;
+      loadPreset(presetKey);
+    }
+
+    function renderSchedule() {
+      const colorMap = {
+        red: 'bg-red-500/15 text-red-400 border-red-500/30',
+        amber: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+        emerald: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+        slate: 'bg-slate-700/40 text-slate-300 border-slate-600'
+      };
+      document.getElementById('weeklyScheduleGrid').innerHTML = WEEKLY_SCHEDULE.map(s => `
+        <div class="bg-[#1A2234] border border-slate-700/60 rounded-2xl p-4 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase tracking-wider text-[#00D2FF]">${s.day}</span>
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${colorMap[s.color]}">${s.load}</span>
+          </div>
+          <h4 class="text-sm font-bold text-white">${s.title}</h4>
+          <p class="text-xs text-slate-300">${s.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // ==================== GUIDE MODAL ====================
+    function openGuide(key) {
+      const g = GUIDES[key];
+      if (!g) return;
+      document.getElementById('guideModalTitle').textContent = g.name;
+      document.getElementById('guideModalBody').innerHTML = `
+        <div><strong class="text-[#00D2FF] block">1. Nama Latihan</strong>${g.name}</div>
+        <div><strong class="text-[#00D2FF] block">2. Manfaat Latihan</strong>${g.benefit}</div>
+        <div><strong class="text-[#00D2FF] block">3. Tujuan Fisiologis</strong>${g.physio}</div>
+        <div><strong class="text-[#00D2FF] block">4. Cara Melakukan Langkah demi Langkah</strong><p class="whitespace-pre-line mt-1">${g.steps}</p></div>
+        <div class="grid grid-cols-2 gap-3 bg-[#1A2234] p-3 rounded-xl border border-slate-700">
+          <div><strong class="text-[#00D2FF] block">5. Durasi</strong>${g.duration}</div>
+          <div><strong class="text-[#00D2FF] block">6. Intensitas RPE</strong>${g.rpe}</div>
+        </div>
+        <div><strong class="text-[#00D2FF] block">7. Waktu Istirahat</strong>${g.rest}</div>
+        <div><strong class="text-red-400 block">8. Kesalahan yang Harus Dihindari</strong>${g.mistakes}</div>
+        <div class="bg-emerald-500/10 border border-emerald-500/30 p-3 rounded-xl"><strong class="text-emerald-400 block">9. Alternatif Jika Pergelangan Kaki Sakit</strong>${g.alternative}</div>
+      `;
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+    function closeGuide() { document.getElementById('guideModal').classList.add('hidden'); }
+
+    // ==================== RSA & AEROBIC QUICK LOADERS ====================
+    function loadAerobicTimer() {
+      switchView('timer');
+      document.getElementById('timerPresetSelect').value = 'aerobic_30';
+      loadPreset('aerobic_30');
+    }
+    function loadRsaTimer(mode) {
+      const checked = document.getElementById('rsaSafetyCheck').checked;
+      const warn = document.getElementById('rsaWarningText');
+      if (mode === 'run' && !checked) {
+        warn.classList.remove('hidden');
+        showToast('Centang kotak bebas nyeri engkel terlebih dahulu.');
+        return;
+      }
+      warn.classList.add('hidden');
+      const reps = Number(document.getElementById('rsaRepsSelect').value);
+      const phases = [{ label: 'Pemanasan', duration: 480, color: '#F59E0B' }];
+      for (let i = 1; i <= reps; i++) {
+        phases.push({ label: mode === 'bike' ? `Sprint Sepeda ${i}/${reps}` : `Sprint Lari ${i}/${reps}`, duration: 6, color: '#EF4444' });
+        if (i < reps) phases.push({ label: `Istirahat ${i}/${reps}`, duration: 54, color: '#10B981' });
+      }
+      phases.push({ label: 'Pendinginan', duration: 240, color: '#00D2FF' });
+      switchView('timer');
+      setCustomPhases(phases);
+      showToast(`Timer RSA ${reps} rep (${mode === 'bike' ? 'Sepeda' : 'Lari'}) dimuat!`);
+    }
+
+    // ==================== INTERACTIVE TIMER (WEB AUDIO API) ====================
+    let audioCtx = null;
+    let isMuted = false;
+    let timerInterval = null;
+    let timerPhases = [];
+    let currentPhaseIdx = 0;
+    let remainingSec = 0;
+    let isRunning = false;
+
+    function beep(freq = 880, dur = 0.18) {
+      if (isMuted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.frequency.value = freq;
+        osc.type = 'sine';
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    function buildVo2Phases(sets, workMin, restMin) {
+      const p = [{ label: 'Pemanasan', duration: 8 * 60, color: '#F59E0B' }];
+      for (let i = 1; i <= sets; i++) {
+        p.push({ label: `Interval Kerja ${i}/${sets}`, duration: workMin * 60, color: '#00D2FF' });
+        if (i < sets) p.push({ label: `Istirahat Aktif ${i}/${sets}`, duration: restMin * 60, color: '#10B981' });
+      }
+      p.push({ label: 'Pendinginan', duration: 5 * 60, color: '#6366F1' });
+      return p;
+    }
+
+    function loadPreset(key) {
+      let phases = [];
+      if (key === 'vo2_1') phases = buildVo2Phases(3, 3, 3);
+      else if (key === 'vo2_2') phases = buildVo2Phases(3, 4, 3);
+      else if (key === 'vo2_3' || key === 'vo2_5') phases = buildVo2Phases(4, 4, 3);
+      else if (key === 'vo2_4') phases = buildVo2Phases(3, 4, 3);
+      else if (key === 'vo2_8') phases = buildVo2Phases(2, 3, 3);
+      else if (key === 'aerobic_30') phases = [
+        { label: 'Zona 2 Aerobik', duration: 30 * 60, color: '#10B981' },
+        { label: 'Pendinginan', duration: 4 * 60, color: '#00D2FF' }
+      ];
+      else if (key === 'rsa_6') {
+        phases = [{ label: 'Pemanasan', duration: 480, color: '#F59E0B' }];
+        for (let i = 1; i <= 6; i++) {
+          phases.push({ label: `Sprint ${i}/6`, duration: 6, color: '#EF4444' });
+          if (i < 6) phases.push({ label: `Istirahat ${i}/6`, duration: 54, color: '#10B981' });
+        }
+        phases.push({ label: 'Pendinginan', duration: 240, color: '#00D2FF' });
+      }
+      setCustomPhases(phases);
+    }
+
+    function setCustomPhases(phases) {
+      pauseTimer();
+      timerPhases = phases;
+      currentPhaseIdx = 0;
+      remainingSec = phases[0].duration;
+      renderTimerUI();
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderTimerUI() {
+      const phase = timerPhases[currentPhaseIdx];
+      if (!phase) return;
+      document.getElementById('timerDisplay').textContent = formatTime(remainingSec);
+      document.getElementById('timerPhaseBadge').textContent = phase.label;
+      document.getElementById('timerPhaseBadge').style.color = phase.color;
+      document.getElementById('timerRoundText').textContent = `Fase ${currentPhaseIdx + 1} dari ${timerPhases.length}`;
+
+      const ring = document.getElementById('timerRing');
+      const circumference = 603.19;
+      const ratio = 1 - (remainingSec / phase.duration);
+      ring.style.strokeDashoffset = (circumference * ratio).toFixed(2);
+      ring.style.stroke = phase.color;
+
+      document.getElementById('timerQueueList').innerHTML = timerPhases.map((p, i) => `
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg ${i === currentPhaseIdx ? 'bg-[#0077FF]/25 text-white font-bold' : i < currentPhaseIdx ? 'text-slate-500 line-through' : 'text-slate-300'}">
+          <span>${i + 1}. ${p.label}</span>
+          <span class="tabular-nums">${formatTime(p.duration)}</span>
+        </div>
+      `).join('');
+    }
+
+    function startTimer() {
+      if (isRunning) return;
+      isRunning = true;
+      document.getElementById('timerStartPauseBtn').textContent = 'Jeda';
+      beep(660, 0.12);
+      timerInterval = setInterval(() => {
+        remainingSec--;
+        if (remainingSec === 3 || remainingSec === 2 || remainingSec === 1) beep(520, 0.1);
+        if (remainingSec <= 0) {
+          currentPhaseIdx++;
+          const card = document.getElementById('timerCard');
+          card.classList.remove('flash-active');
+          void card.offsetWidth;
+          card.classList.add('flash-active');
+          if (currentPhaseIdx >= timerPhases.length) {
+            pauseTimer();
+            beep(1040, 0.4);
+            document.getElementById('timerPhaseBadge').textContent = 'SELESAI!';
+            document.getElementById('timerDisplay').textContent = '00:00';
+            showToast('Sesi latihan selesai! Kerja bagus!');
+            return;
+          }
+          beep(920, 0.25);
+          remainingSec = timerPhases[currentPhaseIdx].duration;
+        }
+        renderTimerUI();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      document.getElementById('timerStartPauseBtn').textContent = 'Mulai';
+    }
+
+    document.getElementById('timerPresetSelect').addEventListener('change', (e) => loadPreset(e.target.value));
+    document.getElementById('timerStartPauseBtn').addEventListener('click', () => isRunning ? pauseTimer() : startTimer());
+    document.getElementById('timerResetBtn').addEventListener('click', () => {
+      pauseTimer();
+      currentPhaseIdx = 0;
+      remainingSec = timerPhases[0].duration;
+      renderTimerUI();
+    });
+    document.getElementById('timerSkipBtn').addEventListener('click', () => {
+      if (currentPhaseIdx < timerPhases.length - 1) {
+        currentPhaseIdx++;
+        remainingSec = timerPhases[currentPhaseIdx].duration;
+        renderTimerUI();
+      }
+    });
+    document.getElementById('muteToggleBtn').addEventListener('click', () => {
+      isMuted = !isMuted;
+      document.getElementById('muteIconOn').classList.toggle('hidden', isMuted);
+      document.getElementById('muteIconOff').classList.toggle('hidden', !isMuted);
+    });
+
+    // ==================== TRACKING & VO2MAX CALCULATOR ====================
+    document.getElementById('logDate').value = new Date().toISOString().split('T')[0];
+
+    document.getElementById('trackingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entry = {
+        id: Date.now(),
+        date: document.getElementById('logDate').value,
+        weight: parseFloat(document.getElementById('logWeight').value),
+        type: document.getElementById('logType').value,
+        duration: parseInt(document.getElementById('logDuration').value, 10),
+        rpe: parseInt(document.getElementById('logRpe').value, 10),
+        fatigue: parseInt(document.getElementById('logFatigue').value, 10),
+        ankle: document.getElementById('logAnkle').value,
+        notes: document.getElementById('logNotes').value.trim()
+      };
+      state.logs.push(entry);
+      state.currentWeight = entry.weight;
+      saveState();
+      renderHistory();
+      renderDashboard();
+      e.target.reset();
+      document.getElementById('logDate').value = new Date().toISOString().split('T')[0];
+      showToast('Log latihan berhasil disimpan!');
+    });
+
+    function renderHistory() {
+      const tbody = document.getElementById('historyTableBody');
+      if (!state.logs.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-4 text-center text-slate-500">Belum ada log tersimpan.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = [...state.logs].reverse().map(l => `
+        <tr>
+          <td class="py-2.5 pr-3 whitespace-nowrap">${l.date}</td>
+          <td class="py-2.5 pr-3 font-semibold text-white">${l.type}</td>
+          <td class="py-2.5 pr-3">${l.weight} kg</td>
+          <td class="py-2.5 pr-3">${l.duration} mnt</td>
+          <td class="py-2.5 pr-3">${l.rpe}/10</td>
+          <td class="py-2.5 pr-3">${l.ankle}</td>
+          <td class="py-2.5"><button onclick="deleteLog(${l.id})" class="text-red-400 hover:underline">Hapus</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteLog(id) {
+      state.logs = state.logs.filter(l => l.id !== id);
+      saveState();
+      renderHistory();
+      renderDashboard();
+      showToast('Log dihapus.');
+    }
+
+    function calcCooper() {
+      const d = parseFloat(document.getElementById('cooperDistance').value);
+      if (!d || d < 500) { showToast('Masukkan jarak Cooper yang valid.'); return; }
+      const vo2 = ((d - 504.9) / 44.73).toFixed(1);
+      state.vo2max = { value: vo2, type: 'Tes Aktual', date: new Date().toISOString().split('T')[0] };
+      saveState();
+      const box = document.getElementById('vo2ResultBox');
+      box.textContent = `Tes Aktual VO₂max (Cooper): ${vo2} mL/kg/min`;
+      box.classList.remove('hidden');
+      renderDashboard();
+    }
+
+    function calcUth() {
+      const hrMax = parseFloat(document.getElementById('hrMaxInput').value);
+      const hrRest = parseFloat(document.getElementById('hrRestInput').value);
+      if (!hrMax || !hrRest || hrRest >= hrMax) { showToast('Masukkan HR Maks & HR Istirahat yang valid.'); return; }
+      const vo2 = (15.3 * (hrMax / hrRest)).toFixed(1);
+      state.vo2max = { value: vo2, type: 'Estimasi', date: new Date().toISOString().split('T')[0] };
+      saveState();
+      const box = document.getElementById('vo2ResultBox');
+      box.textContent = `Estimasi VO₂max (Uth–Sørensen): ${vo2} mL/kg/min`;
+      box.classList.remove('hidden');
+      renderDashboard();
+    }
+
+    // ==================== EXPORT / BACKUP / RESET ====================
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const header = 'Tanggal,Jenis Sesi,Berat Badan (kg),Durasi (mnt),RPE,Kelelahan,Engkel,Catatan\n';
+      const rows = state.logs.map(l => `${l.date},"${l.type}",${l.weight},${l.duration},${l.rpe},${l.fatigue},"${l.ankle}","${(l.notes || '').replace(/"/g, '""')}"`).join('\n');
+      downloadFile('midfield_pro_logs.csv', header + rows, 'text/csv;charset=utf-8;');
+      showToast('CSV berhasil diekspor!');
+    }
+
+    function exportJSON() {
+      downloadFile('midfield_pro_backup.json', JSON.stringify(state, null, 2), 'application/json');
+      showToast('Backup JSON berhasil diunduh!');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.logs) throw new Error('Invalid');
+          state = parsed;
+          saveState();
+          renderDashboard();
+          renderVo2Weeks();
+          renderHistory();
+          showToast('Data berhasil dipulihkan dari JSON!');
+        } catch {
+          showToast('File JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetModal() { document.getElementById('resetModal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('resetModal').classList.add('hidden'); }
+    function confirmResetData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(defaultState));
+      closeResetModal();
+      renderDashboard();
+      renderVo2Weeks();
+      renderHistory();
+      showToast('Seluruh data telah direset.');
+    }
+
+    // ==================== INIT ====================
+    switchView('dashboard');
+    switchSubTab('vo2max');
+    renderVo2Weeks();
+    renderSchedule();
+    loadPreset('vo2_1');
+  </script>
+</body>
+</html>
+```
